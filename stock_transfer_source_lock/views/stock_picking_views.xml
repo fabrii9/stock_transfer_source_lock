@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_picking_form_transfer_partner_required" model="ir.ui.view">
+        <field name="name">stock.picking.form.transfer.partner.required</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <field name="picking_type_id" position="after">
+                <field name="picking_type_sequence_code" invisible="1"/>
+            </field>
+            <field name="partner_id" position="attributes">
+                <attribute name="required">picking_type_sequence_code in ('OUT-TS1', 'OUT-TS2', 'OUT-TD3')</attribute>
+            </field>
+        </field>
+    </record>
+</odoo>
